@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Splash Squad: The Diving Coach AI Team</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- LEFT PANEL: Controls -->
+    <aside class="panel controls-panel">
+      <h1>🏊 Splash Squad</h1>
+      <p class="subtitle">The Diving Coach AI Team</p>
+
+      <form id="request-form">
+        <label for="dive-type">Dive Type</label>
+        <select id="dive-type">
+          <option value="Forward">Forward</option>
+          <option value="Back">Back</option>
+          <option value="Reverse">Reverse</option>
+          <option value="Inward">Inward</option>
+          <option value="Twist">Twist</option>
+          <option value="Armstand">Armstand</option>
+        </select>
+
+        <label for="skill-level">Skill Level</label>
+        <select id="skill-level">
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate" selected>Intermediate</option>
+          <option value="Advanced">Advanced</option>
+          <option value="Elite">Elite</option>
+        </select>
+
+        <label for="user-request">What do you want help with?</label>
+        <textarea
+          id="user-request"
+          rows="4"
+          placeholder="e.g. I'm working on a forward 2.5 somersault pike, help me improve it"
+          required
+        ></textarea>
+
+        <button type="submit" id="run-btn">🚀 Run Coaching Session</button>
+      </form>
+
+      <div class="section-block">
+        <h2>👥 Worker Agents</h2>
+        <div class="toggle-row" data-agent="technique">
+          <span>🤸 Technique Analyst</span>
+          <label class="switch">
+            <input type="checkbox" class="agent-toggle" data-agent="technique" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="toggle-row" data-agent="scoring">
+          <span>🏅 Scoring Judge</span>
+          <label class="switch">
+            <input type="checkbox" class="agent-toggle" data-agent="scoring" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="toggle-row" data-agent="planner">
+          <span>📋 Training Planner</span>
+          <label class="switch">
+            <input type="checkbox" class="agent-toggle" data-agent="planner" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="toggle-row" data-agent="safety">
+          <span>🛟 Safety &amp; Rules Advisor</span>
+          <label class="switch">
+            <input type="checkbox" class="agent-toggle" data-agent="safety" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="section-block button-row">
+        <button type="button" id="theme-toggle">🌙 Dark Mode</button>
+        <button type="button" id="clear-history-btn">🗑️ Clear History</button>
+      </div>
+    </aside>
+
+    <!-- MIDDLE PANEL: Conversation / Final Output -->
+    <main class="panel conversation-panel">
+      <h2>💬 Coaching Conversation</h2>
+      <div id="chat-history" class="chat-history"></div>
+      <div id="loading-indicator" class="loading-indicator hidden">
+        <div class="spinner"></div>
+        <span>The squad is thinking…</span>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL: Live Agent Trace -->
+    <aside class="panel trace-panel">
+      <h2>🔍 Live Agent Trace</h2>
+      <div id="trace-list" class="trace-list"></div>
+    </aside>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
